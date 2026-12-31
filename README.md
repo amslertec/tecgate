@@ -342,7 +342,7 @@ skipped and counted, never applied — that floor is not a setting.
 
 ### Content inspection
 
-**[Coraza](https://coraza.io/) with the OWASP Core Rule Set 4.29.0**, at paranoia level 1
+**[Coraza](https://coraza.io/) with the OWASP Core Rule Set 4.32.0**, at paranoia level 1
 with an anomaly threshold of 5, running in the `contentguard` container. For a host that has
 it enabled, Traefik's service points at the watch instead of at the host's target.
 
@@ -502,7 +502,7 @@ enabled answers **502**. It is dead, not unfiltered.
 - **It sees the first 128 KiB of a body.** Whoever knows that can push a payload behind
   filler. That is not a weakness of this implementation but of body inspection as such —
   the alternative, no limit at all, is a way to exhaust the machine with a single upload.
-- **XXE payloads pass.** Coraza's XML processor does not resolve the entity, and CRS 4.29.0
+- **XXE payloads pass.** Coraza's XML processor does not resolve the entity, and CRS 4.32.0
   has no rule against it at paranoia level 1. Measured, not assumed.
 - **A body sent with a content type the rule set does not inspect is not inspected** — even
   if the application behind reads it anyway. Every content-type-driven body inspection has

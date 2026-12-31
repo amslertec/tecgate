@@ -83,6 +83,8 @@ services:
       INHALT_ADRESSE: ":8095"
       INHALT_ZAEHLER_ADRESSE: ":8096"
       LOG_STUFE: INFO
+      # Below mem_limit: files in /dev/shm count against the same limit.
+      GOMEMLIMIT: 400MiB
     cap_drop:
       - ALL
     security_opt:
